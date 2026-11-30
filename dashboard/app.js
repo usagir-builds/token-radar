@@ -115,7 +115,7 @@ function openDetail(slug, pushHash) {
     </div>
     <div class="formula">
       <span class="term"><small>TVL</small>${money(r.tvl_usd)}</span><span class="op">x</span>
-      <span class="term"><small>${esc(r.category || 'Category')} multiple (${peersOf(r)} traded peers)</small>${r.multiple}x</span><span class="op">x</span>
+      <span class="term"><small>${esc(r.category || 'Category')} multiple (${peersOf(r)} traded peer${peersOf(r) === 1 ? '' : 's'})</small>${r.multiple}x</span><span class="op">x</span>
       <span class="term"><small>Momentum (7d ${r.change_7d === null ? 'n/a' : r.change_7d.toFixed(1) + '%'})</small>${r.momentum}</span><span class="op">x</span>
       <span class="term"><small>Seasoning (${ageLabel(r.age_years)} tokenless)</small>${r.seasoning}</span><span class="op">x</span>
       <span class="term"><small>Reach (${r.chains.length} chains)</small>${r.reach}</span><span class="op">=</span>

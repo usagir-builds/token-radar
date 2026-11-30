@@ -363,6 +363,14 @@ export function farmPlan(p: Protocol): string[] {
     `Run the routine for 8-12 weeks at two short sessions a week (15-30 minutes each). Total expected cost: gas as above plus normal trading fees or spreads on the amounts stated - plan on $30-$120 all-in, excluding the working capital itself, which stays yours.`,
     `Keep a simple log of every transaction (date, action, amount) and check ${p.name}'s official channels, linked from its DefiLlama page, once a week for points, quests or a snapshot announcement; ${p.name} records no token today at ${money(p.tvl_usd)} of TVL, so early, steady history is the whole edge.`,
   ];
+  // The week's move is part of the record too: a sharp fall is a reason to
+  // check for trouble before sizing up, a sharp rise usually means a points
+  // program is already pulling farmers in.
+  if (p.change_7d !== null && p.change_7d <= -20) {
+    steps[5] += ` One caution from the record: TVL fell ${Math.abs(p.change_7d).toFixed(1)}% in the week to the snapshot, so check for a withdrawal wave or bad news before committing the full amount, and start at half size.`;
+  } else if (p.change_7d !== null && p.change_7d >= 20) {
+    steps[5] += ` One signal from the record: TVL rose ${p.change_7d.toFixed(1)}% in the week to the snapshot, the kind of inflow a points program pulls in, so expect company and do not wait for a better entry.`;
+  }
   return steps;
 }
 
