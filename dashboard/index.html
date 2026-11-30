@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token Launch Radar</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="masthead">
+  <div class="masthead-in">
+    <div>
+      <h1>Token Launch Radar</h1>
+      <p class="tagline">Protocols that record no token yet, ranked by what a launch could be worth — priced from the market's own multiples, not from a list of names.</p>
+    </div>
+    <dl class="stats" id="stats"></dl>
+  </div>
+</header>
+
+<main>
+  <section class="model card" id="model"></section>
+
+  <section class="controls card">
+    <label>Search <input id="q" type="search" placeholder="name or slug"></label>
+    <label>Category <select id="cat"></select></label>
+    <label>Chain <select id="chain"></select></label>
+    <label>Sort <select id="sort">
+      <option value="rank">Implied value</option>
+      <option value="tvl">TVL</option>
+      <option value="growth">7d growth</option>
+      <option value="age">Time tokenless</option>
+    </select></label>
+    <label class="check"><input id="watch" type="checkbox"> Watchlist only</label>
+    <span class="count" id="count"></span>
+  </section>
+
+  <section class="card table-card">
+    <table id="board">
+      <thead><tr>
+        <th class="num">#</th><th>Protocol</th><th>Category</th><th>Chains</th>
+        <th class="num">TVL</th><th class="num">7d</th><th class="num">Tokenless</th>
+        <th class="num">Multiple</th><th class="num">Implied value</th>
+      </tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </section>
+
+  <section class="card detail" id="detail" hidden></section>
+
+  <section class="card live" id="live"></section>
+
+  <footer>
+    <p>Built from a sealed DefiLlama snapshot. A protocol here <em>records</em> no token; that is DefiLlama's record, not proof none exists. Implied value is this board's own model claim — TVL priced at the median market-cap multiple of already-trading peers in the same category, adjusted for momentum, seasoning and reach. It is not a prediction that a token will be issued. Farm plans are starting points: check a protocol's own channels before acting, and never risk funds you cannot afford to lose.</p>
+  </footer>
+</main>
+
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
